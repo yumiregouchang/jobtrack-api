@@ -89,3 +89,14 @@ class ApplicationDetail(ApplicationRead):
 class StatusChange(BaseModel):
     to: Status
     note: str | None = Field(default=None, max_length=500)
+
+
+class ImportRowError(BaseModel):
+    row: int
+    message: str
+
+
+class ImportReport(BaseModel):
+    created: int
+    skipped: int
+    errors: list[ImportRowError]

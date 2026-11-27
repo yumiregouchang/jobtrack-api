@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "postgresql+psycopg://jobtrack:jobtrack@localhost:5432/jobtrack"
+    max_upload_bytes: int = 1_000_000
 
 
 settings = Settings()
