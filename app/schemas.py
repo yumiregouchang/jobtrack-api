@@ -100,3 +100,14 @@ class ImportReport(BaseModel):
     created: int
     skipped: int
     errors: list[ImportRowError]
+
+
+class StatsSummary(BaseModel):
+    total: int
+    by_status: dict[Status, int]
+    response_rate: float | None
+
+
+class WeeklyCount(BaseModel):
+    week_start: date
+    applied: int
