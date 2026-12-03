@@ -41,6 +41,7 @@ def decode(data: bytes) -> str:
     except UnicodeDecodeError:
         raise CsvFormatError("File must be saved as UTF-8 (in Excel: CSV UTF-8)") from None
 
+
 def detect_delimiter(header_line: str) -> str:
     # Excel with Finnish settings uses ";" because "," is the decimal separator.
     return ";" if header_line.count(";") > header_line.count(",") else ","

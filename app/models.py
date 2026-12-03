@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db import Base
 
 
-class Status(enum.StrEnum): 
+class Status(enum.StrEnum):
     saved = "saved"
     applied = "applied"
     interview = "interview"
@@ -17,7 +17,7 @@ class Status(enum.StrEnum):
 
 
 # Store the status as plain text (VARCHAR) instead of a PostgreSQL ENUM type.
-StatusType = Enum(Status, native_enum=False, length=20) 
+StatusType = Enum(Status, native_enum=False, length=20)
 
 
 class Application(Base):
@@ -43,6 +43,7 @@ class Application(Base):
         cascade="all, delete-orphan",
         order_by="StatusEvent.id",
     )
+
 
 # One application per company + role, ignoring upper/lower case ("Nokia" == "nokia").
 Index(
