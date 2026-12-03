@@ -16,5 +16,16 @@ services:
       timeout: 3s
       retries: 15
 
+  api:
+    build: .
+    environment:
+      # Inside Docker the database host is the service name "db", not localhost.
+      DATABASE_URL: postgresql+psycopg://jobtrack:jobtrack@db:5432/jobtrack
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
