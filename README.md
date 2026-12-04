@@ -1,6 +1,6 @@
 # JobTrack API
 
-![CI](https://github.com/<你的用户名>/jobtrack-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/yumiregouchang/jobtrack-api/actions/workflows/ci.yml/badge.svg)
 
 A REST API for tracking my own job applications: status changes with history,
 CSV import from my spreadsheet, and weekly statistics.
