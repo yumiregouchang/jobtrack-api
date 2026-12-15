@@ -59,6 +59,10 @@ Tests use a separate `jobtrack_test` database and roll back after each test.
   `generate_series` and `date_trunc`. Each test runs inside a transaction that is rolled back.
 - **"Today" is a parameter** of the weekly query, so tests use a fixed date.
 
+## Acknowledgements
+
+Built with guidance from Claude (Anthropic), which helped with the step-by-step plan, explanations and debugging.
+
 ## Next steps
 
 - Database migrations with Alembic instead of `create_all`
